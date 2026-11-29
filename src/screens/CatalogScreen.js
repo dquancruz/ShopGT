@@ -1,9 +1,15 @@
+
 import { useEffect, useState } from 'react';
-import { View, Text, FlatList } from 'react-native';
+import { View, Text, FlatList, StyleSheet } from 'react-native';
+
 import { getProducts } from '../api/dummyjson';
 import ProductCard from '../components/ProductCard';
 import Loader from '../components/Loader';
 import ErrorMessage from '../components/ErrorMessage';
+
+import { colors } from '../theme/colors';
+import { spacing, radius } from '../theme/spacing';
+import { typography } from '../theme/typography';
 
 // TODO T13 (P2): lista de productos con FlatList
 export default function CatalogScreen() {
@@ -43,8 +49,25 @@ export default function CatalogScreen() {
   }
 
   return (
-    <View style={{ flex: 1 }}>
-      <Text>Catálogo</Text>
+    <View style={estilos.contenedor}>
+      <View style={estilos.encabezado}>
+        <Text style={estilos.titulo}>Catálogo</Text>
+        <Text style={estilos.subtitulo}>
+          Encuentra tus productos favoritos
+        </Text>
+      </View>
+
+      <View style={estilos.informacion}>
+        <Text style={estilos.textoProductos}>
+          Productos disponibles
+        </Text>
+
+        <View style={estilos.contador}>
+          <Text style={estilos.numeroProductos}>
+            {productos.length}
+          </Text>
+        </View>
+      </View>
 
       <FlatList
         data={productos}
@@ -54,7 +77,72 @@ export default function CatalogScreen() {
         )}
         numColumns={2}
         showsVerticalScrollIndicator={false}
+        contentContainerStyle={estilos.lista}
+        columnWrapperStyle={estilos.fila}
       />
     </View>
   );
 }
+
+const estilos = StyleSheet.create({
+  contenedor: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
+
+  encabezado: {
+    backgroundColor: colors.primary,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.xl,
+    paddingBottom: spacing.lg,
+    borderBottomLeftRadius: radius.lg,
+    borderBottomRightRadius: radius.lg,
+  },
+
+  titulo: {
+    ...typography.h1,
+    color: colors.onPrimary,
+  },
+
+  subtitulo: {
+    ...typography.body,
+    color: colors.onPrimary,
+    marginTop: spacing.xs,
+  },
+
+  informacion: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.lg,
+    paddingBottom: spacing.sm,
+  },
+
+  textoProductos: {
+    ...typography.h3,
+    color: colors.primary,
+  },
+
+  contador: {
+    backgroundColor: colors.primaryLight,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
+    borderRadius: radius.pill,
+  },
+
+  numeroProductos: {
+    ...typography.small,
+    color: colors.primary,
+  },
+
+  lista: {
+    paddingHorizontal: spacing.sm,
+    paddingBottom: spacing.lg,
+  },
+
+  fila: {
+    justifyContent: 'space-between',
+  },
+});
+
