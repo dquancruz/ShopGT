@@ -1,10 +1,49 @@
-import { View, Text } from 'react-native';
+//T19
 
-// TODO T19 (P4): cargar y mostrar el producto recibido por id
-export default function ProductDetailScreen() {
+import React, { useEffect, useState, useCallback } from 'react'; 
+import { View, Text, StyleSheet } from 'react-native';
+
+import Loader from '../components/Loader';
+import ErrorMessage from '../components/ErrorMessage';
+import { getProductById } from '../api/dummyjson'; // AJUSTAR: ruta/nombre real en src/api
+import { colors } from '../theme/colors';
+
+export default function ProductDetailScreen({ route, navigation }) {
+  const { id } = route.params;
+
+  const [producto, setProducto] = useState(null);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState(null);
+
+  const cargar = useCallback(async () => {
+    try {
+      setCargando(true);
+      setError(null);
+      const data = await getProductById(id);
+      setProducto(data);
+      navigation.setOptions({ title: data.title }); // título = nombre del producto
+    } catch (e) {
+      setError('No se pudo cargar el producto.');
+    } finally {
+      setCargando(false);
+    }
+  }, [id, navigation]);
+
+  useEffect(() => {
+    cargar();
+  }, [cargar]);
+
+  if (cargando) return <Loader />;
+  if (error) return <ErrorMessage message={error} onRetry={cargar} />; // AJUSTAR props
+
   return (
-    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-      <Text>Detalle del producto</Text>
+    <View style={estilos.pantalla}>
+      <Text style={estilos.nombre}>{producto.title}</Text>
     </View>
   );
 }
+
+const estilos = StyleSheet.create({
+  pantalla: { flex: 1, padding: 16, backgroundColor: colors.background },
+  nombre: { fontSize: 22, fontWeight: '700', color: colors.text },
+});
