@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState, useCallback } from 'react'; 
 import { View, Text, StyleSheet } from 'react-native';
+import ImageGallery from '../components/ImageGallery';
 
 import Loader from '../components/Loader';
 import ErrorMessage from '../components/ErrorMessage';
@@ -36,14 +37,17 @@ export default function ProductDetailScreen({ route, navigation }) {
   if (cargando) return <Loader />;
   if (error) return <ErrorMessage message={error} onRetry={cargar} />; // AJUSTAR props
 
-  return (
+ return (
     <View style={estilos.pantalla}>
+      <ImageGallery
+        images={producto.images?.length ? producto.images : [producto.thumbnail]}
+      />
       <Text style={estilos.nombre}>{producto.title}</Text>
     </View>
   );
 }
 
 const estilos = StyleSheet.create({
-  pantalla: { flex: 1, padding: 16, backgroundColor: colors.background },
-  nombre: { fontSize: 22, fontWeight: '700', color: colors.text },
+    pantalla: { flex: 1, backgroundColor: colors.background },
+  nombre: { fontSize: 22, fontWeight: '700', color: colors.text, padding: 16 },
 });
