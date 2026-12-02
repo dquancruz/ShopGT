@@ -13,3 +13,8 @@ export default function ProductDetailScreen(idProducto) {
     </View>
   );
 }
+
+const estilos = StyleSheet.create({
+    pantalla: { flex: 1, backgroundColor: colors.background },
+  nombre: { fontSize: 22, fontWeight: '700', color: colors.text, padding: 16 },
+});
