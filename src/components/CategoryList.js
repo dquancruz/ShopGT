@@ -7,7 +7,7 @@ import { colors } from '../theme/colors';
 import { typography } from '../theme/typography';
 import { spacing, radius } from '../theme/spacing';
 
-// La API da los nombres en inglés; si llega una categoría nueva se muestra su nombre original
+
 const NOMBRES = {
   beauty: 'Belleza',
   fragrances: 'Fragancias',
@@ -35,11 +35,7 @@ const NOMBRES = {
   'womens-watches': 'Relojes mujer',
 };
 
-// Props:
-//   onResults(productos, slug):  productos de la categoría; ([], null) al tocar "Todas"
-//   onLoadingChange(cargando):   true mientras carga los productos
-//   onError(mensaje):            mensaje si falla; null si ya no hay error
-//   reintentos:                  súbelo (+1) para repetir la última carga
+
 export default function CategoryList({ onResults, onLoadingChange, onError, reintentos = 0 }) {
   const [categorias, setCategorias] = useState([]);
   const [errorCategorias, setErrorCategorias] = useState(null);
