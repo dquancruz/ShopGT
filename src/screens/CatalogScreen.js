@@ -6,6 +6,7 @@ import { getProducts } from '../api/dummyjson';
 import ProductCard from '../components/ProductCard';
 import Loader from '../components/Loader';
 import ErrorMessage from '../components/ErrorMessage';
+import { useCart } from '../context/CartContext';
 
 import { colors } from '../theme/colors';
 import { spacing, radius } from '../theme/spacing';
@@ -13,6 +14,7 @@ import { typography } from '../theme/typography';
 
 // TODO T13 (P2): lista de productos con FlatList
 export default function CatalogScreen() {
+  const { addToCart } = useCart();
   const [productos, setProductos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
@@ -59,7 +61,7 @@ export default function CatalogScreen() {
 
       <View style={estilos.informacion}>
         <Text style={estilos.textoProductos}>
-          Productos disponibles
+          Productos disponibles                                                                                 
         </Text>
 
         <View style={estilos.contador}>
@@ -73,7 +75,10 @@ export default function CatalogScreen() {
         data={productos}
         keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => (
-          <ProductCard producto={item} />
+          <ProductCard
+            producto={item}
+            alAgregarAlCarrito={addToCart}
+          />
         )}
         numColumns={2}
         showsVerticalScrollIndicator={false}
