@@ -1,4 +1,4 @@
-
+import { useNavigation } from '@react-navigation/native';
 import { useEffect, useState } from 'react';
 import { View, Text, FlatList, StyleSheet } from 'react-native';
 
@@ -16,6 +16,10 @@ import { typography } from '../theme/typography';
 // Carga de productos desde la API y se muestra un Loader mientras carga
 // Manejo de errores con ErrorMessage y botón de reintento por si da error.
 export default function CatalogScreen() {
+  const navigation = useNavigation();
+  const abrirDetalle = (producto) => {
+    navigation.navigate('ProductDetail', { id: producto.id });
+  };
   const { addToCart } = useCart();
   const [productos, setProductos] = useState([]);
   const [cargando, setCargando] = useState(true);
@@ -63,7 +67,7 @@ export default function CatalogScreen() {
 
       <View style={estilos.informacion}>
         <Text style={estilos.textoProductos}>
-          Productos disponibles                                                                                 
+          Productos disponibles
         </Text>
 
         <View style={estilos.contador}>
@@ -80,6 +84,7 @@ export default function CatalogScreen() {
           <ProductCard
             producto={item}
             alAgregarAlCarrito={addToCart}
+            alPresionar={abrirDetalle}
           />
         )}
         numColumns={2}
