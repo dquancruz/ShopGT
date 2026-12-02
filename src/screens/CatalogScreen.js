@@ -13,6 +13,8 @@ import { spacing, radius } from '../theme/spacing';
 import { typography } from '../theme/typography';
 
 // TODO T13 (P2): lista de productos con FlatList
+// Carga de productos desde la API y se muestra un Loader mientras carga
+// Manejo de errores con ErrorMessage y botón de reintento por si da error.
 export default function CatalogScreen() {
   const { addToCart } = useCart();
   const [productos, setProductos] = useState([]);
