@@ -67,3 +67,4 @@ Si el celular no logra conectarse, prueba con `npx expo start --tunnel`.
 - Ronald Melgar (ronyMelgar) - P4 (Detalle de producto)
 - Jerson Chiyal (jersonchiyal3-star) - P6 (Diseño, QA y presentación)
 - Michael de León (MichaelUdeo) - P2 – (Catálogo)  
+- Luis Matóm (lmatom) - P3 - (Busqueda y Filtrado)

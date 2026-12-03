@@ -1,4 +1,4 @@
-
+import { useNavigation } from '@react-navigation/native';
 import { useEffect, useState } from 'react';
 import { View, Text, FlatList, StyleSheet } from 'react-native';
 
@@ -6,13 +6,21 @@ import { getProducts } from '../api/dummyjson';
 import ProductCard from '../components/ProductCard';
 import Loader from '../components/Loader';
 import ErrorMessage from '../components/ErrorMessage';
+import { useCart } from '../context/CartContext';
 
 import { colors } from '../theme/colors';
 import { spacing, radius } from '../theme/spacing';
 import { typography } from '../theme/typography';
 
 // TODO T13 (P2): lista de productos con FlatList
+// Carga de productos desde la API y se muestra un Loader mientras carga
+// Manejo de errores con ErrorMessage y botón de reintento por si da error.
 export default function CatalogScreen() {
+  const navigation = useNavigation();
+  const abrirDetalle = (producto) => {
+    navigation.navigate('ProductDetail', { id: producto.id });
+  };
+  const { addToCart } = useCart();
   const [productos, setProductos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
@@ -73,7 +81,11 @@ export default function CatalogScreen() {
         data={productos}
         keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => (
-          <ProductCard producto={item} />
+          <ProductCard
+            producto={item}
+            alAgregarAlCarrito={addToCart}
+            alPresionar={abrirDetalle}
+          />
         )}
         numColumns={2}
         showsVerticalScrollIndicator={false}
