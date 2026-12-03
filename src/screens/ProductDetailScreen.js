@@ -1,10 +1,11 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, Pressable, Alert, StyleSheet } from 'react-native';
 
 import Loader from '../components/Loader';
 import ErrorMessage from '../components/ErrorMessage';
 import ImageGallery from '../components/ImageGallery';
 import { getProductById } from '../api/dummyjson';
+import { useCart } from '../context/CartContext';
 import { formatPrice } from '../utils/formatPrice';
 import { colors } from '../theme/colors';
 
@@ -12,6 +13,7 @@ const STOCK_BAJO = 10;
 
 export default function ProductDetailScreen({ route, navigation }) {
   const { id } = route.params;
+  const { addToCart } = useCart();
 
   const [producto, setProducto] = useState(null);
   const [cargando, setCargando] = useState(true);
@@ -39,6 +41,11 @@ export default function ProductDetailScreen({ route, navigation }) {
   if (error) return <ErrorMessage message={error} onRetry={cargar} />;
 
   const stockBajo = producto.stock <= STOCK_BAJO;
+
+  const agregar = () => {
+    addToCart(producto);
+    Alert.alert('Añadido al carrito', `${producto.title} se agregó correctamente.`);
+  };
 
   return (
     <ScrollView style={estilos.pantalla}>
@@ -69,6 +76,14 @@ export default function ProductDetailScreen({ route, navigation }) {
         </Text>
 
         <Text style={estilos.descripcion}>{producto.description}</Text>
+
+        <Pressable
+          style={({ pressed }) => [estilos.boton, pressed && estilos.botonPresionado]}
+          onPress={agregar}
+          accessibilityRole="button"
+        >
+          <Text style={estilos.textoBoton}>+ Añadir al carrito</Text>
+        </Pressable>
       </View>
     </ScrollView>
   );
@@ -93,4 +108,14 @@ const estilos = StyleSheet.create({
   stock: { marginTop: 8, color: colors.textSecondary },
   stockBajo: { color: '#C62828', fontWeight: '700' },
   descripcion: { marginTop: 12, color: colors.text, lineHeight: 22 },
+  boton: {
+    marginTop: 20,
+    minHeight: 48,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 10,
+    backgroundColor: colors.accent,
+  },
+  botonPresionado: { opacity: 0.8 },
+  textoBoton: { color: colors.onAccent, fontWeight: '700', fontSize: 16 },
 });
