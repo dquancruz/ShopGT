@@ -1,13 +1,14 @@
-//T19
-
-import React, { useEffect, useState, useCallback } from 'react'; 
-import { View, Text, StyleSheet } from 'react-native';
-import ImageGallery from '../components/ImageGallery';
+import React, { useEffect, useState, useCallback } from 'react';
+import { View, Text, ScrollView, StyleSheet } from 'react-native';
 
 import Loader from '../components/Loader';
 import ErrorMessage from '../components/ErrorMessage';
-import { getProductById } from '../api/dummyjson'; // AJUSTAR: ruta/nombre real en src/api
+import ImageGallery from '../components/ImageGallery';
+import { getProductById } from '../api/dummyjson';
+import { formatPrice } from '../utils/formatPrice';
 import { colors } from '../theme/colors';
+
+const STOCK_BAJO = 10;
 
 export default function ProductDetailScreen({ route, navigation }) {
   const { id } = route.params;
@@ -22,9 +23,9 @@ export default function ProductDetailScreen({ route, navigation }) {
       setError(null);
       const data = await getProductById(id);
       setProducto(data);
-      navigation.setOptions({ title: data.title }); // título = nombre del producto
+      navigation.setOptions({ title: data.title });
     } catch (e) {
-      setError('No se pudo cargar el producto.');
+      setError(e.message);
     } finally {
       setCargando(false);
     }
@@ -35,19 +36,61 @@ export default function ProductDetailScreen({ route, navigation }) {
   }, [cargar]);
 
   if (cargando) return <Loader />;
-  if (error) return <ErrorMessage message={error} onRetry={cargar} />; // AJUSTAR props
+  if (error) return <ErrorMessage message={error} onRetry={cargar} />;
 
- return (
-    <View style={estilos.pantalla}>
+  const stockBajo = producto.stock <= STOCK_BAJO;
+
+  return (
+    <ScrollView style={estilos.pantalla}>
       <ImageGallery
         images={producto.images?.length ? producto.images : [producto.thumbnail]}
       />
-      <Text style={estilos.nombre}>{producto.title}</Text>
-    </View>
+
+      <View style={estilos.info}>
+        <Text style={estilos.nombre}>{producto.title}</Text>
+
+        <View style={estilos.filaPrecio}>
+          <Text style={estilos.precio}>{formatPrice(producto.price)}</Text>
+          {producto.discountPercentage > 0 && (
+            <Text style={estilos.descuento}>
+              -{Math.round(producto.discountPercentage)}%
+            </Text>
+          )}
+        </View>
+
+        <Text style={estilos.rating}>
+          ★ {Number(producto.rating || 0).toFixed(1)}
+        </Text>
+
+        <Text style={[estilos.stock, stockBajo && estilos.stockBajo]}>
+          {stockBajo
+            ? `¡Solo quedan ${producto.stock} unidades!`
+            : `Stock disponible: ${producto.stock}`}
+        </Text>
+
+        <Text style={estilos.descripcion}>{producto.description}</Text>
+      </View>
+    </ScrollView>
   );
 }
 
 const estilos = StyleSheet.create({
-    pantalla: { flex: 1, backgroundColor: colors.background },
-  nombre: { fontSize: 22, fontWeight: '700', color: colors.text, padding: 16 },
+  pantalla: { flex: 1, backgroundColor: colors.background },
+  info: { padding: 16 },
+  nombre: { fontSize: 22, fontWeight: '700', color: colors.text },
+  filaPrecio: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
+  precio: { fontSize: 24, fontWeight: '700', color: colors.primary },
+  descuento: {
+    marginLeft: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 6,
+    backgroundColor: '#FDECEA',
+    color: '#C62828',
+    fontWeight: '700',
+  },
+  rating: { marginTop: 8, color: colors.rating, fontWeight: '600' },
+  stock: { marginTop: 8, color: colors.textSecondary },
+  stockBajo: { color: '#C62828', fontWeight: '700' },
+  descripcion: { marginTop: 12, color: colors.text, lineHeight: 22 },
 });
