@@ -110,4 +110,4 @@ screenOptions={{
 }}
 ```
 
-**3. Moneda:** los bocetos muestran precios en quetzales (Q349.00), pero `formatPrice` usa dólares ($). Decidir cuál usar. DummyJSON da los precios en USD.
+**3. Moneda (resuelto):** los precios se muestran en quetzales, como en los bocetos. DummyJSON los entrega en USD y `formatPrice` los convierte con la tasa fija `TIPO_CAMBIO_USD_GTQ`. A `formatPrice` siempre se le pasa el valor en dólares.
