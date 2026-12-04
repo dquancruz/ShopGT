@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { View, Text, Image, Pressable, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, Text, Image, Pressable, StyleSheet, ActivityIndicator, ToastAndroid } from 'react-native';
 
 import { colors } from '../theme/colors';
 import { typography } from '../theme/typography';
@@ -74,11 +74,15 @@ export default function ProductCard({
           </Text>
 
           <Pressable
-            style={[
+            style={({ pressed }) => [
               estilos.botonAgregar,
+              pressed && estilos.botonPresionado,
               agotado && estilos.botonDeshabilitado
             ]}
-            onPress={() => alAgregarAlCarrito?.(producto)}
+            onPress={() => {
+              alAgregarAlCarrito?.(producto);
+              ToastAndroid.show('Agregado al carrito', ToastAndroid.SHORT);
+            }}
             disabled={agotado}
             accessibilityRole="button"
             accessibilityLabel={
@@ -218,5 +222,10 @@ const estilos = StyleSheet.create({
   botonDeshabilitado: {
     backgroundColor: colors.disabled,
     opacity: 0.7,
+  },
+
+  botonPresionado: {
+    backgroundColor: colors.accentPressed,
+    transform: [{ scale: 0.92 }],
   },
 });
