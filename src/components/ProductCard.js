@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { View, Text, Image, Pressable, StyleSheet } from 'react-native';
+import { View, Text, Image, Pressable, StyleSheet, ActivityIndicator } from 'react-native';
 
 import { colors } from '../theme/colors';
 import { typography } from '../theme/typography';
@@ -14,17 +14,29 @@ export default function ProductCard({
 }) {
   if (!producto) return null;
   const [favorito, setFavorito] = useState(false);
+  const [cargando, setCargando] = useState(true);
   return (
     <View style={estilos.tarjeta}>
       <Pressable
         onPress={() => alPresionar?.(producto)}
         style={estilos.contenido}
       >
-        <Image
-          source={{ uri: producto.thumbnail }}
-          style={estilos.imagen}
-          resizeMode="contain"
-        />
+        <View style={estilos.contenedorImagen}>
+          {cargando && (
+            <ActivityIndicator
+              size="large"
+              color={colors.primary}
+              style={estilos.indicadorCarga}
+            />
+          )}
+
+          <Image
+            source={{ uri: producto.thumbnail }}
+            style={estilos.imagen}
+            resizeMode="contain"
+            onLoad={() => setCargando(false)}
+          />
+        </View>
 
         <Pressable
           style={estilos.botonFavorito}
@@ -185,7 +197,14 @@ const estilos = StyleSheet.create({
 
   contenedorImagen: {
     position: 'relative',
-    borderRadius: radius.lg,
-    overflow: 'hidden',
+    width: '100%',
+    height: 150,
+    justifyContent: 'center',
+  },
+
+  indicadorCarga: {
+    position: 'absolute',
+    alignSelf: 'center',
+    zIndex: 1,
   },
 });
