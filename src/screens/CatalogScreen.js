@@ -171,7 +171,7 @@ export default function CatalogScreen() {
 
         <View style={estilos.informacion}>
           <Text style={estilos.textoProductos}>
-            {filtrando ? 'Resultados' : 'Productos disponibles'}
+            {filtrando ? 'Resultados' : 'Encuentra tu próximo favorito'}
           </Text>
 
           {cargandoLista ? (
@@ -179,7 +179,7 @@ export default function CatalogScreen() {
           ) : (
             <View style={estilos.contador}>
               <Text style={estilos.numeroProductos}>
-                {listaVisible.length}
+                {listaVisible.length} productos
               </Text>
             </View>
           )}
@@ -264,8 +264,10 @@ const estilos = StyleSheet.create({
   },
 
   textoProductos: {
-    ...typography.h3,
+    ...typography.h4,
     color: colors.primary,
+    fontWeight: 'bold',
+    marginRight: spacing.sm,
   },
 
   contador: {
