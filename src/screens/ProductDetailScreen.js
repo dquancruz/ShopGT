@@ -63,9 +63,11 @@ export default function ProductDetailScreen({ route, navigation }) {
         </Text>
 
         <Text style={[estilos.stock, stockBajo && estilos.stockBajo]}>
-          {stockBajo
-            ? `¡Solo quedan ${producto.stock} unidades!`
-            : `Stock disponible: ${producto.stock}`}
+          {producto.stock === 0
+            ? 'Producto Agotado'
+            : stockBajo
+              ? `¡Solo quedan ${producto.stock} unidades!`
+              : `Stock disponible: ${producto.stock}`}
         </Text>
 
         <Text style={estilos.descripcion}>{producto.description}</Text>
