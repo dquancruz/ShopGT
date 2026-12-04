@@ -147,18 +147,6 @@ export default function CatalogScreen() {
           />
         </View>
 
-        {sinResultados ? (
-          <View style={estilos.sinResultados}>
-            <EmptyState
-              compacto
-              titulo="No encontramos productos"
-              mensaje={mensajeVacio}
-              textoBoton="Limpiar"
-              alPresionarBoton={limpiarFiltros}
-            />
-          </View>
-        ) : null}
-
         <View style={estilos.categorias}>
           <CategoryList
             key={`categorias-${reinicio}`}
@@ -184,6 +172,18 @@ export default function CatalogScreen() {
             </View>
           )}
         </View>
+
+        {sinResultados ? (
+          <View style={estilos.sinResultados}>
+            <EmptyState
+              compacto
+              titulo="No encontramos productos"
+              mensaje={mensajeVacio}
+              textoBoton="Limpiar"
+              alPresionarBoton={limpiarFiltros}
+            />
+          </View>
+        ) : null}
 
         {errorLista && !cargandoLista ? (
           <ErrorMessage
