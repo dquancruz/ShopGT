@@ -12,9 +12,10 @@ export default function ProductCard({
   alAgregarAlCarrito,
   alPresionar,
 }) {
-  if (!producto) return null;
   const [favorito, setFavorito] = useState(false);
   const [cargando, setCargando] = useState(true);
+  if (!producto) return null;
+  const agotado = Number(producto.stock) <= 0;
   return (
     <View style={estilos.tarjeta}>
       <Pressable
@@ -73,10 +74,16 @@ export default function ProductCard({
           </Text>
 
           <Pressable
-            style={estilos.botonAgregar}
+            style={[
+              estilos.botonAgregar,
+              agotado && estilos.botonDeshabilitado
+            ]}
             onPress={() => alAgregarAlCarrito?.(producto)}
+            disabled={agotado}
             accessibilityRole="button"
-            accessibilityLabel={`Agregar ${producto.title} al carrito`}
+            accessibilityLabel={
+              agotado ? `${producto.title} agotado` : `Agregar ${producto.title} al carrito`
+            }
           >
             <Text style={estilos.textoBoton}>+</Text>
           </Pressable>
@@ -206,5 +213,10 @@ const estilos = StyleSheet.create({
     position: 'absolute',
     alignSelf: 'center',
     zIndex: 1,
+  },
+
+  botonDeshabilitado: {
+    backgroundColor: colors.disabled,
+    opacity: 0.7,
   },
 });
