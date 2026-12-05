@@ -12,7 +12,11 @@ export default function TiendaStack() {
   return (
     <Stack.Navigator initialRouteName="Home">
       <Stack.Screen name="Home" component={HomeScreen} options={{ title: 'Inicio' }} />
-      <Stack.Screen name="Catalog" component={CatalogScreen} options={{ title: 'Catálogo' }} />
+      <Stack.Screen
+        name="Catalog"
+        component={CatalogScreen}
+        options={{ headerShown: false }}
+      />
       <Stack.Screen
         name="ProductDetail"
         component={ProductDetailScreen}

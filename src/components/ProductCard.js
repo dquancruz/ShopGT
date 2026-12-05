@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 
-import {View, Text, Image, Pressable, StyleSheet} from 'react-native';
+import { View, Text, Image, Pressable, StyleSheet, ActivityIndicator, ToastAndroid } from 'react-native';
 
 import { colors } from '../theme/colors';
 import { typography } from '../theme/typography';
@@ -12,27 +12,54 @@ export default function ProductCard({
   alAgregarAlCarrito,
   alPresionar,
 }) {
+  const [favorito, setFavorito] = useState(false);
+  const [cargando, setCargando] = useState(true);
   if (!producto) return null;
-
+  const agotado = Number(producto.stock) <= 0;
   return (
     <View style={estilos.tarjeta}>
       <Pressable
         onPress={() => alPresionar?.(producto)}
         style={estilos.contenido}
       >
-        <Image
-          source={{ uri: producto.thumbnail }}
-          style={estilos.imagen}
-          resizeMode="contain"
-        />
+        <View style={estilos.contenedorImagen}>
+          {cargando && (
+            <ActivityIndicator
+              size="large"
+              color={colors.primary}
+              style={estilos.indicadorCarga}
+            />
+          )}
+
+          <Image
+            source={{ uri: producto.thumbnail }}
+            style={estilos.imagen}
+            resizeMode="contain"
+            onLoad={() => setCargando(false)}
+          />
+        </View>
+
+        <Pressable
+          style={estilos.botonFavorito}
+          onPress={() => setFavorito(!favorito)}
+        >
+          <Text style={[
+            estilos.corazon,
+            favorito && estilos.corazonActivo
+          ]}>
+            {favorito ? '♥' : '♡'}
+          </Text>
+        </Pressable>
+
+        <Text style={estilos.categoria} numberOfLines={1}>
+          {producto.category}
+        </Text>
 
         <Text style={estilos.nombre} numberOfLines={2}>
           {producto.title}
         </Text>
 
-        <Text style={estilos.categoria} numberOfLines={1}>
-          {producto.category}
-        </Text>
+
 
         <View style={estilos.contenedorValoracion}>
           <Text style={estilos.estrella}>★</Text>
@@ -41,20 +68,30 @@ export default function ProductCard({
           </Text>
         </View>
 
-        <Text style={estilos.precio}>
-          {formatPrice(producto.price)}
-        </Text>
-      </Pressable>
+        <View style={estilos.contenedorPrecio}>
+          <Text style={estilos.precio}>
+            {formatPrice(producto.price)}
+          </Text>
 
-      <Pressable
-        style={estilos.botonAgregar}
-        onPress={() => alAgregarAlCarrito?.(producto)}
-        accessibilityRole="button"
-        accessibilityLabel={`Agregar ${producto.title} al carrito`}
-      >
-        <Text style={estilos.textoBoton}>
-          + Añadir al carrito
-        </Text>
+          <Pressable
+            style={({ pressed }) => [
+              estilos.botonAgregar,
+              pressed && estilos.botonPresionado,
+              agotado && estilos.botonDeshabilitado
+            ]}
+            onPress={() => {
+              alAgregarAlCarrito?.(producto);
+              ToastAndroid.show('Agregado al carrito', ToastAndroid.SHORT);
+            }}
+            disabled={agotado}
+            accessibilityRole="button"
+            accessibilityLabel={
+              agotado ? `${producto.title} agotado` : `Agregar ${producto.title} al carrito`
+            }
+          >
+            <Text style={estilos.textoBoton}>+</Text>
+          </Pressable>
+        </View>
       </Pressable>
     </View>
   );
@@ -76,21 +113,24 @@ const estilos = StyleSheet.create({
 
   imagen: {
     width: '100%',
-    aspectRatio: 1,
-    borderRadius: radius.md,
+    height: 150,
+    borderRadius: radius.lg,
     backgroundColor: colors.background,
   },
 
   nombre: {
-    ...typography.body,
+    ...typography.bodyBold,
+    fontSize: 14,
     color: colors.text,
-    marginTop: spacing.sm,
+    marginTop: spacing.xs,
+    minHeight: 36,
   },
 
   categoria: {
-    ...typography.caption,
+    ...typography.small,
+    fontSize: 11,
     color: colors.textSecondary,
-    marginTop: spacing.xs,
+    marginTop: spacing.sm,
   },
 
   contenedorValoracion: {
@@ -101,31 +141,91 @@ const estilos = StyleSheet.create({
 
   estrella: {
     color: colors.rating,
-    marginRight: spacing.xs,
+    fontSize: 14,
+    marginRight: spacing.xxs,
   },
 
   valoracion: {
     ...typography.caption,
+    fontSize: 11,
     color: colors.textSecondary,
   },
 
   precio: {
     ...typography.price,
+    fontSize: 21,
     color: colors.primary,
+    flex: 1,
+  },
+
+  contenedorPrecio: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     marginTop: spacing.sm,
   },
 
   botonAgregar: {
+    width: 44,
+    height: 44,
     backgroundColor: colors.accent,
-    borderRadius: radius.sm,
-    padding: spacing.sm,
-    marginTop: spacing.sm,
+    borderRadius: radius.lg,
+    justifyContent: 'center',
     alignItems: 'center',
     ...shadow.button,
   },
 
   textoBoton: {
-    ...typography.small,
+    fontSize: 28,
+    fontWeight: '600',
     color: colors.onAccent,
+    lineHeight: 32,
+  },
+
+  botonFavorito: {
+    position: 'absolute',
+    top: spacing.sm,
+    right: spacing.sm,
+    width: 40,
+    height: 40,
+    borderRadius: radius.pill,
+    backgroundColor: colors.surface,
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 3,
+    ...shadow.card,
+  },
+
+  corazon: {
+    fontSize: 27,
+    color: colors.primary,
+    lineHeight: 32,
+  },
+
+  corazonActivo: {
+    color: '#E53935',
+  },
+
+  contenedorImagen: {
+    position: 'relative',
+    width: '100%',
+    height: 150,
+    justifyContent: 'center',
+  },
+
+  indicadorCarga: {
+    position: 'absolute',
+    alignSelf: 'center',
+    zIndex: 1,
+  },
+
+  botonDeshabilitado: {
+    backgroundColor: colors.disabled,
+    opacity: 0.7,
+  },
+
+  botonPresionado: {
+    backgroundColor: colors.accentPressed,
+    transform: [{ scale: 0.92 }],
   },
 });
