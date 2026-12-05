@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Image, FlatList, StyleSheet, useWindowDimensions } from 'react-native';
 import { colors } from '../theme/colors';
+import { spacing, radius } from '../theme/spacing';
 
 export default function ImageGallery({ images = [], height = 300 }) {
   const { width } = useWindowDimensions();
@@ -47,19 +48,17 @@ const estilos = StyleSheet.create({
   puntos: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginVertical: 8,
+    marginVertical: spacing.sm,
   },
   punto: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    marginHorizontal: 4,
-    backgroundColor: '#C8CDD6',
+    width: spacing.sm,
+    height: spacing.sm,
+    borderRadius: radius.pill,
+    marginHorizontal: spacing.xs,
+    backgroundColor: colors.border,
   },
   puntoActivo: {
     backgroundColor: colors.primary,
-    width: 10,
-    height: 10,
-    borderRadius: 5,
+    width: spacing.md,
   },
 });

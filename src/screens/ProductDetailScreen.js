@@ -1,6 +1,9 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { View, Text, ScrollView, Pressable, ToastAndroid, StyleSheet } from 'react-native';
 
+import { typography } from '../theme/typography';
+import { spacing, radius, touchTarget } from '../theme/spacing';
+
 import Loader from '../components/Loader';
 import ErrorMessage from '../components/ErrorMessage';
 import ImageGallery from '../components/ImageGallery';
@@ -103,32 +106,34 @@ export default function ProductDetailScreen({ route, navigation }) {
 
 const estilos = StyleSheet.create({
   pantalla: { flex: 1, backgroundColor: colors.background },
-  info: { padding: 16 },
-  nombre: { fontSize: 22, fontWeight: '700', color: colors.text },
-  filaPrecio: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
-  precio: { fontSize: 24, fontWeight: '700', color: colors.primary },
+  info: { padding: spacing.md },
+  nombre: { ...typography.h2, color: colors.text },
+  filaPrecio: { flexDirection: 'row', alignItems: 'center', marginTop: spacing.sm },
+  precio: { ...typography.price, color: colors.primary },
   descuento: {
-    marginLeft: 10,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 6,
-    backgroundColor: '#FDECEA',
-    color: '#C62828',
-    fontWeight: '700',
+    ...typography.small,
+    marginLeft: spacing.sm,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.xxs,
+    borderRadius: radius.sm,
+    borderWidth: 1,
+    borderColor: colors.error,
+    backgroundColor: colors.surface,
+    color: colors.error,
   },
-  rating: { marginTop: 8, color: colors.rating, fontWeight: '600' },
-  stock: { marginTop: 8, color: colors.textSecondary },
-  stockBajo: { color: '#C62828', fontWeight: '700' },
-  descripcion: { marginTop: 12, color: colors.text, lineHeight: 22 },
+  rating: { ...typography.caption, marginTop: spacing.sm, color: colors.rating },
+  stock: { ...typography.caption, marginTop: spacing.sm, color: colors.textSecondary },
+  stockBajo: { color: colors.error, fontWeight: typography.fontWeight.bold },
+  descripcion: { ...typography.body, marginTop: spacing.md, color: colors.text },
   boton: {
-    marginTop: 20,
-    minHeight: 48,
+    marginTop: spacing.lg,
+    minHeight: touchTarget,
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: 10,
+    borderRadius: radius.md,
     backgroundColor: colors.accent,
   },
   botonPresionado: { opacity: 0.8 },
   botonAgotado: { backgroundColor: colors.disabled },
-  textoBoton: { color: colors.onAccent, fontWeight: '700', fontSize: 16 },
+  textoBoton: { ...typography.bodyBold, color: colors.onAccent },
 });
