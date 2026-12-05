@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { View, Text, ScrollView, Pressable, Alert, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, Pressable, ToastAndroid, StyleSheet } from 'react-native';
 
 import Loader from '../components/Loader';
 import ErrorMessage from '../components/ErrorMessage';
@@ -44,7 +44,7 @@ export default function ProductDetailScreen({ route, navigation }) {
 
   const agregar = () => {
     addToCart(producto);
-    Alert.alert('Añadido al carrito', `${producto.title} se agregó correctamente.`);
+    ToastAndroid.show('Agregado al carrito', ToastAndroid.SHORT);
   };
 
   return (
