@@ -41,8 +41,10 @@ export default function ProductDetailScreen({ route, navigation }) {
   if (error) return <ErrorMessage message={error} onRetry={cargar} />;
 
   const stockBajo = producto.stock <= STOCK_BAJO;
+  const agotado = producto.stock === 0;
 
   const agregar = () => {
+    if (agotado) return;
     addToCart(producto);
     ToastAndroid.show('Agregado al carrito', ToastAndroid.SHORT);
   };
@@ -80,11 +82,19 @@ export default function ProductDetailScreen({ route, navigation }) {
         <Text style={estilos.descripcion}>{producto.description}</Text>
 
         <Pressable
-          style={({ pressed }) => [estilos.boton, pressed && estilos.botonPresionado]}
+          style={({ pressed }) => [
+            estilos.boton,
+            agotado && estilos.botonAgotado,
+            pressed && !agotado && estilos.botonPresionado,
+          ]}
           onPress={agregar}
+          disabled={agotado}
           accessibilityRole="button"
+          accessibilityState={{ disabled: agotado }}
         >
-          <Text style={estilos.textoBoton}>+ Añadir al carrito</Text>
+          <Text style={estilos.textoBoton}>
+            {agotado ? 'Agotado' : '+ Añadir al carrito'}
+          </Text>
         </Pressable>
       </View>
     </ScrollView>
@@ -119,5 +129,6 @@ const estilos = StyleSheet.create({
     backgroundColor: colors.accent,
   },
   botonPresionado: { opacity: 0.8 },
+  botonAgotado: { backgroundColor: colors.disabled },
   textoBoton: { color: colors.onAccent, fontWeight: '700', fontSize: 16 },
 });
