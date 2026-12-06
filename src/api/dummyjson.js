@@ -15,7 +15,7 @@ async function request(ruta) {
 
   try {
     respuesta = await fetch(`${BASE_URL}${ruta}`);
-  } catch (error) {
+  } catch {
     // fetch solo lanza error cuando no hay conexión o no se pudo llegar al servidor
     throw new Error('No se pudo conectar con el servidor. Revisa tu conexión a internet.');
   }
@@ -29,7 +29,7 @@ async function request(ruta) {
 
   try {
     return await respuesta.json();
-  } catch (error) {
+  } catch {
     throw new Error('La respuesta del servidor no es válida.');
   }
 }
