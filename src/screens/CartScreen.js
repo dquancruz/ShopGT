@@ -2,11 +2,14 @@ import { useNavigation } from '@react-navigation/native';
 import { Alert, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import CartItem from '../components/CartItem';
+import EmptyState from '../components/EmptyState';
 import { useCart } from '../context/CartContext';
 import { colors } from '../theme/colors';
 import { radius, shadow, spacing, touchTarget } from '../theme/spacing';
 import { typography } from '../theme/typography';
 import { formatPrice } from '../utils/formatPrice';
+
+const ICONO_CARRITO = require('../../assets/home/home-ilustracion.png');
 
 // T24 (P5): pantalla del carrito con total en tiempo real.
 // Lista los productos con CartItem y muestra el resumen con el total.
@@ -42,13 +45,12 @@ export default function CartScreen() {
   };
 
   if (items.length === 0) {
-    // TODO: cambiar por <EmptyState /> cuando exista (T17, #17).
     return (
-      <View style={styles.vacio}>
-        <Text style={styles.iconoVacio}>🛒</Text>
-        <Text style={styles.tituloVacio}>Tu carrito está vacío</Text>
-        <Text style={styles.textoVacio}>Agrega productos desde el catálogo.</Text>
-      </View>
+      <EmptyState
+        icono={ICONO_CARRITO}
+        titulo="Tu carrito está vacío"
+        mensaje="Agrega productos desde el catálogo."
+      />
     );
   }
 
@@ -161,27 +163,5 @@ const styles = StyleSheet.create({
   textoBoton: {
     ...typography.button,
     color: colors.onAccent,
-  },
-  vacio: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: spacing.lg,
-    backgroundColor: colors.background,
-  },
-  iconoVacio: {
-    fontSize: typography.fontSize.display * 2,
-    marginBottom: spacing.md,
-  },
-  tituloVacio: {
-    ...typography.h2,
-    color: colors.primary,
-    textAlign: 'center',
-  },
-  textoVacio: {
-    ...typography.body,
-    color: colors.textSecondary,
-    textAlign: 'center',
-    marginTop: spacing.sm,
   },
 });

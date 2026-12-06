@@ -7,7 +7,7 @@ export default function App() {
   return (
     <CartProvider>
       <AppNavigator />
-      <StatusBar style="auto" />
+      <StatusBar style="light" />
     </CartProvider>
   );
 }

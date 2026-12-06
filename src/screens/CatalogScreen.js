@@ -1,7 +1,6 @@
 import { useNavigation } from '@react-navigation/native';
 import { useEffect, useState } from 'react';
-import { View, Text, FlatList, StyleSheet, ActivityIndicator, Pressable, StatusBar, } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { View, Text, FlatList, StyleSheet, ActivityIndicator } from 'react-native';
 import { getProducts } from '../api/dummyjson';
 import ProductCard from '../components/ProductCard';
 import Loader from '../components/Loader';
@@ -122,95 +121,80 @@ export default function CatalogScreen() {
   }
 
   return (
-    <SafeAreaView style={estilos.areaSegura} edges={['top']}>
-      <StatusBar backgroundColor={colors.primary} barStyle="light-content" />
+    <View style={estilos.contenedor}>
+      <View style={estilos.busqueda}>
+        <SearchBar
+          key={`busqueda-${reinicio}`}
+          onResults={recibirResultados}
+          onLoadingChange={setBuscando}
+          onError={setErrorBusqueda}
+          reintentos={reintentos}
+        />
+      </View>
 
-      <View style={estilos.contenedor}>
-        <View style={estilos.encabezadoSuperior}>
-          <Pressable
-            onPress={() => navigation.goBack()}
-            style={estilos.botonAtras}
-          >
-            <Text style={estilos.iconoAtras}>‹</Text>
-          </Pressable>
+      <View style={estilos.categorias}>
+        <CategoryList
+          key={`categorias-${reinicio}`}
+          onResults={recibirCategoria}
+          onLoadingChange={setCargandoCategoria}
+          onError={setErrorCategoria}
+          reintentos={reintentosCategoria}
+        />
+      </View>
 
-          <Text style={estilos.titulo}>Catálogo</Text>
-        </View>
+      <View style={estilos.informacion}>
+        <Text style={estilos.textoProductos}>
+          {filtrando ? 'Resultados' : 'Encuentra tu próximo favorito'}
+        </Text>
 
-        <View style={estilos.busqueda}>
-          <SearchBar
-            key={`busqueda-${reinicio}`}
-            onResults={recibirResultados}
-            onLoadingChange={setBuscando}
-            onError={setErrorBusqueda}
-            reintentos={reintentos}
-          />
-        </View>
-
-        <View style={estilos.categorias}>
-          <CategoryList
-            key={`categorias-${reinicio}`}
-            onResults={recibirCategoria}
-            onLoadingChange={setCargandoCategoria}
-            onError={setErrorCategoria}
-            reintentos={reintentosCategoria}
-          />
-        </View>
-
-        <View style={estilos.informacion}>
-          <Text style={estilos.textoProductos}>
-            {filtrando ? 'Resultados' : 'Encuentra tu próximo favorito'}
-          </Text>
-
-          {cargandoLista ? (
-            <ActivityIndicator size="small" color={colors.primary} />
-          ) : (
-            <View style={estilos.contador}>
-              <Text style={estilos.numeroProductos}>
-                {listaVisible.length} productos
-              </Text>
-            </View>
-          )}
-        </View>
-
-        {sinResultados ? (
-          <View style={estilos.sinResultados}>
-            <EmptyState
-              compacto
-              titulo="No encontramos productos"
-              mensaje={mensajeVacio}
-              textoBoton="Limpiar"
-              alPresionarBoton={limpiarFiltros}
-            />
+        {cargandoLista ? (
+          <ActivityIndicator size="small" color={colors.primary} />
+        ) : (
+          <View style={estilos.contador}>
+            <Text style={estilos.numeroProductos}>
+              {listaVisible.length} productos
+            </Text>
           </View>
-        ) : null}
-
-        {errorLista && !cargandoLista ? (
-          <ErrorMessage
-            message={errorLista}
-            onRetry={reintentarLista}
-          />
-        ) : sinResultados ? null : (
-          <FlatList
-            data={listaVisible}
-            keyExtractor={(item) => item.id.toString()}
-            renderItem={({ item }) => (
-              <ProductCard
-                producto={item}
-                alAgregarAlCarrito={addToCart}
-                alPresionar={abrirDetalle}
-              />
-            )}
-            numColumns={2}
-            keyboardShouldPersistTaps="handled"
-            keyboardDismissMode="on-drag"
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={estilos.lista}
-            columnWrapperStyle={estilos.fila}
-          />
         )}
       </View>
-    </SafeAreaView>
+
+      {sinResultados ? (
+        <View style={estilos.sinResultados}>
+          <EmptyState
+            compacto
+            titulo="No encontramos productos"
+            mensaje={mensajeVacio}
+            textoBoton="Limpiar"
+            alPresionarBoton={limpiarFiltros}
+          />
+        </View>
+      ) : null}
+
+      {errorLista && !cargandoLista ? (
+        <ErrorMessage
+          message={errorLista}
+          onRetry={reintentarLista}
+        />
+      ) : sinResultados ? null : (
+        <FlatList
+          data={listaVisible}
+          keyExtractor={(item) => item.id.toString()}
+          renderItem={({ item }) => (
+            <ProductCard
+              producto={item}
+              alAgregarAlCarrito={addToCart}
+              alPresionar={abrirDetalle}
+            />
+          )}
+          numColumns={2}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={estilos.lista}
+          columnWrapperStyle={estilos.fila}
+        />
+      )}
+    </View>
   );
 }
 
@@ -218,26 +202,6 @@ const estilos = StyleSheet.create({
   contenedor: {
     flex: 1,
     backgroundColor: colors.background,
-  },
-
-  encabezado: {
-    backgroundColor: colors.primary,
-    paddingHorizontal: spacing.lg,
-    paddingTop: spacing.xl,
-    paddingBottom: spacing.lg,
-    borderBottomLeftRadius: radius.lg,
-    borderBottomRightRadius: radius.lg,
-  },
-
-  titulo: {
-    ...typography.h1,
-    color: colors.onPrimary,
-  },
-
-  subtitulo: {
-    ...typography.body,
-    color: colors.onPrimary,
-    marginTop: spacing.xs,
   },
 
   busqueda: {
@@ -289,42 +253,6 @@ const estilos = StyleSheet.create({
 
   fila: {
     justifyContent: 'space-between',
-  },
-
-  areaSegura: {
-    flex: 1,
-    backgroundColor: colors.primary,
-  },
-
-  contenedor: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
-
-  encabezadoSuperior: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.primary,
-    paddingHorizontal: spacing.lg,
-    height: 70,
-  },
-
-  botonAtras: {
-    width: 36,
-    height: 44,
-    justifyContent: 'center',
-    marginRight: spacing.sm,
-  },
-
-  iconoAtras: {
-    fontSize: 36,
-    color: colors.onPrimary,
-    lineHeight: 40,
-  },
-
-  titulo: {
-    ...typography.h3,
-    color: colors.onPrimary,
   },
 });
 

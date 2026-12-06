@@ -3,6 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 import TiendaStack from './TiendaStack';
 import CarritoStack from './CarritoStack';
+import { colors } from '../theme/colors';
 
 const Tab = createBottomTabNavigator();
 
@@ -11,7 +12,15 @@ const Tab = createBottomTabNavigator();
 export default function AppNavigator() {
   return (
     <NavigationContainer>
-      <Tab.Navigator screenOptions={{ headerShown: false, tabBarIconStyle: { display: 'none' } }}>
+      <Tab.Navigator
+        screenOptions={{
+          headerShown: false,
+          tabBarIconStyle: { display: 'none' },
+          tabBarActiveTintColor: colors.primary,
+          tabBarInactiveTintColor: colors.textSecondary,
+          tabBarActiveBackgroundColor: colors.primaryLight,
+        }}
+      >
         <Tab.Screen name="Tienda" component={TiendaStack} />
         <Tab.Screen name="Carrito" component={CarritoStack} />
       </Tab.Navigator>
