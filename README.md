@@ -62,7 +62,7 @@ Si el celular no logra conectarse, prueba con `npx expo start --tunnel`.
 
 ## Instalar sin Expo Go (APK)
 
-1. En el celular Android, descarga el APK desde [este enlace](https://expo.dev/artifacts/eas/mF9CK1mGuTecEHKszDNwVlY4_vs87I1aurGk6J74PgY.apk) (también está en la [página del build](https://expo.dev/accounts/dquancruz/projects/mini-tienda-shopgt/builds/02706f73-669a-4f47-a97e-5c4a32608abe)).
+1. En el celular Android, descarga el archivo `ShopGT-v1.0.0.apk` desde la [release v1.0.0](https://github.com/dquancruz/ShopGT/releases/tag/v1.0.0).
 2. Ábrelo y, si Android lo pide, permite instalar apps desde ese origen.
 3. Abre **ShopGT Mini Tienda**. No necesita Expo Go ni estar en la misma red que la computadora.
 
@@ -95,7 +95,7 @@ Los bocetos de todas las pantallas están en [`docs/bocetos/`](docs/bocetos/). L
 | Gris claro | `#F3F4F6` | Fondo de las pantallas |
 | Texto | `#1F2937` | Texto principal |
 
-Tipografías: Poppins (títulos) y Roboto (texto).
+Tipografía: se usa la tipografía del sistema del celular.
 
 ## Pruebas
 
