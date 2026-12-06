@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { getCategories, getProductsByCategory } from '../api/dummyjson';
@@ -42,12 +42,12 @@ export default function CategoryList({ onResults, onLoadingChange, onError, rein
   const [intentoCategorias, setIntentoCategorias] = useState(0);
   const [seleccionada, setSeleccionada] = useState(null); // null = Todas
 
-  const callbacks = useRef({ onResults, onLoadingChange, onError });
-  callbacks.current = { onResults, onLoadingChange, onError };
+  const avisarResultados = useEffectEvent((productos, slug) => onResults?.(productos, slug));
+  const avisarCarga = useEffectEvent((cargando) => onLoadingChange?.(cargando));
+  const avisarError = useEffectEvent((mensaje) => onError?.(mensaje));
 
   useEffect(() => {
     let cancelada = false;
-    setErrorCategorias(null);
 
     getCategories()
       .then((datos) => {
@@ -63,31 +63,28 @@ export default function CategoryList({ onResults, onLoadingChange, onError, rein
   }, [intentoCategorias]);
 
   useEffect(() => {
-    const { onResults: avisarResultados, onLoadingChange: avisarCarga, onError: avisarError } =
-      callbacks.current;
-
     if (!seleccionada) {
-      avisarCarga?.(false);
-      avisarError?.(null);
-      avisarResultados?.([], null);
+      avisarCarga(false);
+      avisarError(null);
+      avisarResultados([], null);
       return undefined;
     }
 
     let cancelada = false;
-    avisarCarga?.(true);
+    avisarCarga(true);
 
     getProductsByCategory(seleccionada)
       .then((productos) => {
         if (!cancelada) {
-          avisarError?.(null);
-          avisarResultados?.(productos, seleccionada);
+          avisarError(null);
+          avisarResultados(productos, seleccionada);
         }
       })
       .catch((err) => {
-        if (!cancelada) avisarError?.(err.message || 'No se pudieron cargar los productos.');
+        if (!cancelada) avisarError(err.message || 'No se pudieron cargar los productos.');
       })
       .finally(() => {
-        if (!cancelada) avisarCarga?.(false);
+        if (!cancelada) avisarCarga(false);
       });
 
     return () => {
@@ -100,7 +97,10 @@ export default function CategoryList({ onResults, onLoadingChange, onError, rein
       <View style={styles.error}>
         <Text style={styles.textoError}>{errorCategorias}</Text>
         <Pressable
-          onPress={() => setIntentoCategorias((n) => n + 1)}
+          onPress={() => {
+            setErrorCategorias(null);
+            setIntentoCategorias((n) => n + 1);
+          }}
           hitSlop={spacing.sm}
           accessibilityRole="button"
         >

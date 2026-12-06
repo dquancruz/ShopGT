@@ -1,5 +1,5 @@
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { searchProducts } from '../api/dummyjson';
@@ -10,11 +10,7 @@ import { spacing, radius, shadow, touchTarget } from '../theme/spacing';
 
 export const ESPERA_BUSQUEDA_MS = 400;
 
-// Props:
-//   onResults(productos, texto): resultados de la búsqueda; ([], '') al borrar el texto
-//   onLoadingChange(buscando):   true mientras busca
-//   onError(mensaje):            mensaje si falla; null si ya no hay error
-//   reintentos:                  súbelo (+1) para repetir la última búsqueda
+
 export default function SearchBar({
   onResults,
   onLoadingChange,
@@ -25,36 +21,34 @@ export default function SearchBar({
   const [texto, setTexto] = useState('');
   const consulta = texto.trim();
 
-  // Ref para que el efecto no se reinicie si la pantalla pasa funciones nuevas en cada render
-  const callbacks = useRef({ onResults, onLoadingChange, onError });
-  callbacks.current = { onResults, onLoadingChange, onError };
+
+  const avisarResultados = useEffectEvent((productos, buscado) => onResults?.(productos, buscado));
+  const avisarCarga = useEffectEvent((buscando) => onLoadingChange?.(buscando));
+  const avisarError = useEffectEvent((mensaje) => onError?.(mensaje));
 
   useEffect(() => {
-    const { onResults: avisarResultados, onLoadingChange: avisarCarga, onError: avisarError } =
-      callbacks.current;
-
     if (!consulta) {
-      avisarCarga?.(false);
-      avisarError?.(null);
-      avisarResultados?.([], '');
+      avisarCarga(false);
+      avisarError(null);
+      avisarResultados([], '');
       return undefined;
     }
 
     let cancelada = false;
-    avisarCarga?.(true);
+    avisarCarga(true);
 
-    // Cada tecla cancela el temporizador anterior: solo se busca al dejar de escribir
+
     const temporizador = setTimeout(async () => {
       try {
         const productos = await searchProducts(consulta);
         if (!cancelada) {
-          avisarError?.(null);
-          avisarResultados?.(productos, consulta);
+          avisarError(null);
+          avisarResultados(productos, consulta);
         }
       } catch (err) {
-        if (!cancelada) avisarError?.(err.message || 'No se pudo completar la búsqueda.');
+        if (!cancelada) avisarError(err.message || 'No se pudo completar la búsqueda.');
       } finally {
-        if (!cancelada) avisarCarga?.(false);
+        if (!cancelada) avisarCarga(false);
       }
     }, ESPERA_BUSQUEDA_MS);
 
