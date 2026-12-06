@@ -1,5 +1,5 @@
 import { useNavigation } from '@react-navigation/native';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { View, Text, FlatList, StyleSheet, ActivityIndicator } from 'react-native';
 import { getProducts } from '../api/dummyjson';
 import ProductCard from '../components/ProductCard';
@@ -59,23 +59,31 @@ export default function CatalogScreen() {
     setCategoria(slug);
   };
 
-  const cargarProductos = async () => {
+  const cargarProductos = useCallback(async () => {
     try {
-      setCargando(true);
-      setError(null);
-
       const datos = await getProducts();
       setProductos(datos);
+      setError(null);
     } catch (err) {
       setError(err.message || 'No se pudieron cargar los productos');
     } finally {
       setCargando(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
+    const temporizador = setTimeout(() => {
+      cargarProductos();
+    }, 0);
+
+    return () => clearTimeout(temporizador);
+  }, [cargarProductos]);
+
+  const reintentarCarga = () => {
+    setCargando(true);
+    setError(null);
     cargarProductos();
-  }, []);
+  };
 
   // Búsqueda + categoría: se muestran los resultados de la búsqueda que son de esa categoría
   let listaVisible = productos;
@@ -115,7 +123,7 @@ export default function CatalogScreen() {
     return (
       <ErrorMessage
         message={error}
-        onRetry={cargarProductos}
+        onRetry={reintentarCarga}
       />
     );
   }
