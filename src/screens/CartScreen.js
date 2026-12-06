@@ -23,6 +23,12 @@ function totalComoSeMuestra(items) {
   return totalQuetzales / TIPO_CAMBIO_USD_GTQ;
 }
 
+// Número de pedido con formato GT-xxxxx. Está fuera del componente porque depende
+// de la hora y la regla de pureza no permite llamar Date.now durante el render.
+function generarNumeroPedido() {
+  return `GT-${Date.now().toString().slice(-5)}`;
+}
+
 // T24 (P5): pantalla del carrito con total en tiempo real.
 // Lista los productos con CartItem y muestra el resumen con el total.
 // El total y la cantidad de artículos vienen de CartContext, así que se
@@ -37,7 +43,7 @@ export default function CartScreen() {
   // porque clearCart() deja items y total en cero.
   const confirmarCompra = () => {
     const pedido = {
-      numero: `GT-${Date.now().toString().slice(-5)}`,
+      numero: generarNumeroPedido(),
       items: items.map(({ id, title, price, quantity }) => ({ id, title, price, quantity })),
       total,
       itemCount,
