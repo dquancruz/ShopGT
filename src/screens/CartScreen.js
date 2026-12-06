@@ -7,9 +7,21 @@ import { useCart } from '../context/CartContext';
 import { colors } from '../theme/colors';
 import { radius, shadow, spacing, touchTarget } from '../theme/spacing';
 import { typography } from '../theme/typography';
-import { formatPrice } from '../utils/formatPrice';
+import { formatPrice, TIPO_CAMBIO_USD_GTQ } from '../utils/formatPrice';
 
 const ICONO_CARRITO = require('../../assets/home/home-ilustracion.png');
+
+// Total en dólares que, al pasar por formatPrice, da exactamente la suma de los
+// subtotales que se ven en pantalla. formatPrice convierte a quetzales y redondea
+// cada subtotal por separado; si se convirtiera el total de una vez, la suma de las
+// filas y el Total podrían diferir en un centavo (T31, prueba CR-06).
+function totalComoSeMuestra(items) {
+  const totalQuetzales = items.reduce(
+    (suma, item) => suma + Math.round(item.price * item.quantity * TIPO_CAMBIO_USD_GTQ * 100) / 100,
+    0
+  );
+  return totalQuetzales / TIPO_CAMBIO_USD_GTQ;
+}
 
 // T24 (P5): pantalla del carrito con total en tiempo real.
 // Lista los productos con CartItem y muestra el resumen con el total.
@@ -18,7 +30,8 @@ const ICONO_CARRITO = require('../../assets/home/home-ilustracion.png');
 // T25 (P5): botón "Finalizar compra" con alerta de confirmación.
 export default function CartScreen() {
   const navigation = useNavigation();
-  const { items, total, itemCount, clearCart } = useCart();
+  const { items, itemCount, clearCart } = useCart();
+  const total = totalComoSeMuestra(items);
 
   // Al aceptar: se guarda una copia del pedido ANTES de vaciar el carrito,
   // porque clearCart() deja items y total en cero.

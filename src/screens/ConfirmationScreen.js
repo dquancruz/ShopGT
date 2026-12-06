@@ -10,6 +10,7 @@ import { formatPrice } from '../utils/formatPrice';
 // Recibe por la navegación el resumen del pedido que arma CartScreen antes de vaciar el carrito:
 //   navigation.navigate('Confirmation', { pedido: { numero, items, total, itemCount } })
 // Los precios llegan en dólares, como vienen de la API, y se muestran con formatPrice.
+// pedido.total ya viene calculado por CartScreen para coincidir con la suma de las filas.
 export default function ConfirmationScreen() {
   const navigation = useNavigation();
   const { pedido } = useRoute().params ?? {};
