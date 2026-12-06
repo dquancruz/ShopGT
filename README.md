@@ -60,8 +60,11 @@ Aplicación móvil Android de una tienda virtual para la empresa ficticia ShopGT
 
 Si el celular no logra conectarse, prueba con `npx expo start --tunnel`.
 
-<!-- Si se genera el APK (issue #32), agregar aquí: -->
-<!-- ### Instalar sin Expo Go: descarga el APK desde [ENLACE] y ábrelo en el celular. -->
+## Instalar sin Expo Go (APK)
+
+1. En el celular Android, descarga el APK desde [este enlace](https://expo.dev/artifacts/eas/mF9CK1mGuTecEHKszDNwVlY4_vs87I1aurGk6J74PgY.apk) (también está en la [página del build](https://expo.dev/accounts/dquancruz/projects/mini-tienda-shopgt/builds/02706f73-669a-4f47-a97e-5c4a32608abe)).
+2. Ábrelo y, si Android lo pide, permite instalar apps desde ese origen.
+3. Abre **ShopGT Mini Tienda**. No necesita Expo Go ni estar en la misma red que la computadora.
 
 ## Estructura de carpetas
 
