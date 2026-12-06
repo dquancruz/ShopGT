@@ -80,6 +80,13 @@ export default function CartScreen() {
   };
 
   const finalizarCompra = () => {
+    if (!direccion.trim()) {
+      Alert.alert(
+        'Dirección requerida',
+        'Ingresa tu dirección de entrega'
+      );
+      return;
+    }
     if (!validarTarjeta()) {
       Alert.alert(
         'Datos incorrectos',
