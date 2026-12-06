@@ -1,8 +1,5 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, ScrollView, Pressable, ToastAndroid, StyleSheet } from 'react-native';
-
-import { typography } from '../theme/typography';
-import { spacing, radius, touchTarget } from '../theme/spacing';
 
 import Loader from '../components/Loader';
 import ErrorMessage from '../components/ErrorMessage';
@@ -11,6 +8,8 @@ import { getProductById } from '../api/dummyjson';
 import { useCart } from '../context/CartContext';
 import { formatPrice } from '../utils/formatPrice';
 import { colors } from '../theme/colors';
+import { typography } from '../theme/typography';
+import { spacing, radius, touchTarget } from '../theme/spacing';
 
 const STOCK_BAJO = 10;
 
@@ -21,27 +20,37 @@ export default function ProductDetailScreen({ route, navigation }) {
   const [producto, setProducto] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
-
-  const cargar = useCallback(async () => {
-    try {
-      setCargando(true);
-      setError(null);
-      const data = await getProductById(id);
-      setProducto(data);
-      navigation.setOptions({ title: data.title });
-    } catch (e) {
-      setError(e.message);
-    } finally {
-      setCargando(false);
-    }
-  }, [id, navigation]);
+  const [reintento, setReintento] = useState(0);
 
   useEffect(() => {
-    cargar();
-  }, [cargar]);
+    let activo = true;
+
+    getProductById(id)
+      .then((data) => {
+        if (!activo) return;
+        setProducto(data);
+        navigation.setOptions({ title: data.title });
+      })
+      .catch((e) => {
+        if (activo) setError(e.message);
+      })
+      .finally(() => {
+        if (activo) setCargando(false);
+      });
+
+    return () => {
+      activo = false;
+    };
+  }, [id, navigation, reintento]);
+
+  const reintentar = () => {
+    setCargando(true);
+    setError(null);
+    setReintento((n) => n + 1);
+  };
 
   if (cargando) return <Loader />;
-  if (error) return <ErrorMessage message={error} onRetry={cargar} />;
+  if (error) return <ErrorMessage message={error} onRetry={reintentar} />;
 
   const stockBajo = producto.stock <= STOCK_BAJO;
   const agotado = producto.stock === 0;
@@ -75,7 +84,7 @@ export default function ProductDetailScreen({ route, navigation }) {
         </Text>
 
         <Text style={[estilos.stock, stockBajo && estilos.stockBajo]}>
-          {producto.stock === 0
+          {agotado
             ? 'Producto Agotado'
             : stockBajo
               ? `¡Solo quedan ${producto.stock} unidades!`
