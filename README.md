@@ -1,6 +1,32 @@
 # Mini Tienda Virtual - ShopGT Guatemala
 
-Aplicación móvil Android de una tienda virtual para la empresa ficticia ShopGT Guatemala. Es un proyecto universitario hecho con React Native (Expo) que consume la API pública [DummyJSON](https://dummyjson.com/docs/products) para mostrar productos, buscarlos, filtrarlos por categoría y armar un carrito de compras.
+Aplicación móvil Android de una tienda virtual para la empresa ficticia ShopGT Guatemala. Es un proyecto universitario del curso **Aplicaciones Móviles II** (Ingeniería en Sistemas), hecho con React Native (Expo), que consume la API pública [DummyJSON](https://dummyjson.com/docs/products) para mostrar productos, buscarlos, filtrarlos por categoría y armar un carrito de compras.
+
+## Capturas
+
+| Inicio | Catálogo | Detalle | Carrito | Confirmación |
+|---|---|---|---|---|
+| ![Inicio](docs/capturas/inicio.png) | ![Catálogo](docs/capturas/catalogo.png) | ![Detalle](docs/capturas/detalle.png) | ![Carrito](docs/capturas/carrito.png) | ![Confirmación](docs/capturas/confirmacion.png) |
+
+## Funcionalidades
+
+- **Inicio:** pantalla de bienvenida con acceso al catálogo.
+- **Catálogo:** 194 productos de DummyJSON en dos columnas, con imagen, nombre, categoría, valoración, precio en quetzales y botón para añadir al carrito.
+- **Búsqueda y filtrado:** búsqueda en tiempo real (espera 400 ms antes de consultar la API), filtro por categorías en español y mensaje amigable cuando no hay resultados.
+- **Detalle:** galería deslizable, descripción, precio, porcentaje de descuento, valoración y stock. Avisa cuando quedan pocas unidades y bloquea la compra si el producto está agotado.
+- **Carrito:** cambiar cantidades, eliminar productos, subtotal por producto y total en tiempo real. La compra se confirma antes de finalizar y muestra un número de pedido.
+- **Manejo de errores:** sin internet, la app muestra un mensaje con el botón **Reintentar** y no se cierra.
+
+## Tecnologías
+
+| Tecnología | Para qué la usamos |
+|---|---|
+| React Native + Expo | App Android, probada con Expo Go |
+| React Navigation (Native Stack + Bottom Tabs) | Navegación: flujo de compra y pestaña del carrito |
+| Context API (`CartContext`) | Estado global del carrito |
+| `fetch` + DummyJSON | Productos, búsqueda y categorías |
+| EAS Build | Generación del APK |
+| GitHub + Figma | Trabajo en equipo y bocetos |
 
 ## Requisitos
 
@@ -34,13 +60,16 @@ Aplicación móvil Android de una tienda virtual para la empresa ficticia ShopGT
 
 Si el celular no logra conectarse, prueba con `npx expo start --tunnel`.
 
+<!-- Si se genera el APK (issue #32), agregar aquí: -->
+<!-- ### Instalar sin Expo Go: descarga el APK desde [ENLACE] y ábrelo en el celular. -->
+
 ## Estructura de carpetas
 
 ```
 .
 ├── App.js              # Punto de entrada de la app
 ├── app.json            # Configuración de Expo
-├── docs/               # Documentación del proyecto
+├── docs/               # Bocetos, tema visual, pruebas y capturas
 ├── src/
 │   ├── api/            # Llamadas a la API de DummyJSON
 │   ├── components/     # Componentes reutilizables
@@ -52,6 +81,23 @@ Si el celular no logra conectarse, prueba con `npx expo start --tunnel`.
 └── .github/            # Plantillas de issues y pull requests
 ```
 
+## Diseño
+
+Los bocetos de todas las pantallas están en [`docs/bocetos/`](docs/bocetos/). Los colores, la tipografía y los espaciados están centralizados en `src/theme/`, y la guía de uso está en [`docs/tema.md`](docs/tema.md).
+
+| Color | Hex | Uso |
+|---|---|---|
+| Azul marino | `#173F68` | Encabezados, títulos y precios |
+| Naranja | `#F59E0B` | Botones principales |
+| Gris claro | `#F3F4F6` | Fondo de las pantallas |
+| Texto | `#1F2937` | Texto principal |
+
+Tipografías: Poppins (títulos) y Roboto (texto).
+
+## Pruebas
+
+La app se probó en un celular Android con Expo Go en cuatro rondas de pruebas manuales. La lista de 44 pruebas por módulo está en [`docs/pruebas.md`](docs/pruebas.md). Cada error encontrado se reportó como issue con pasos y captura, y se cerró al verificar la corrección.
+
 ## Cómo subir cambios
 
 1. Antes de empezar, ejecuta `git pull`.
@@ -61,10 +107,15 @@ Si el celular no logra conectarse, prueba con `npx expo start --tunnel`.
 
 ## Equipo
 
-<!-- Cada integrante se agrega aquí en el ticket T04. -->
+| Rol | Integrante | GitHub | Módulo |
+|---|---|---|---|
+| P1 – Líder técnico | Daniel Enrique Quán Cruz | [@dquancruz](https://github.com/dquancruz) | API, navegación, carrito (lógica), integración |
+| P2 – Catálogo | Michael Zain de León Garrido | [@MichaelUdeo](https://github.com/MichaelUdeo) | Catálogo y tarjeta de producto |
+| P3 – Búsqueda y filtrado | Luis Enrique Matóm de Páz | [@lmatom](https://github.com/lmatom) | Búsqueda, categorías y estado vacío |
+| P4 – Detalle de producto | Ronald Denilson Escalante Melgar | [@ronyMelgar](https://github.com/ronyMelgar) | Detalle y galería de imágenes |
+| P5 – Carrito | Daniel Alexander Oliva Estrada | [@XanderiukS](https://github.com/XanderiukS) | Carrito y confirmación de compra |
+| P6 – Diseño, QA y presentación | Jerson Enrique Chiyal Chiroy | [@jersonchiyal3-star](https://github.com/jersonchiyal3-star) | Bocetos, tema visual, inicio y pruebas |
 
-- Alexander Oliva (XanderiukS) - p5 (Carrito)
-- Ronald Melgar (ronyMelgar) - P4 (Detalle de producto)
-- Jerson Chiyal (jersonchiyal3-star) - P6 (Diseño, QA y presentación)
-- Michael de León (MichaelUdeo) - P2 – (Catálogo)  
-- Luis Matóm (lmatom) - P3 - (Busqueda y Filtrado)
+## Créditos
+
+Datos de productos: [DummyJSON](https://dummyjson.com). Proyecto académico: no realiza compras reales.
