@@ -20,6 +20,12 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "c9f8e9fc-ea04-4940-94c1-cca881be4058"
+      }
+    },
+    "owner": "dquancruz"
   }
 }
